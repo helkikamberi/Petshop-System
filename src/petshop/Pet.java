@@ -1,50 +1,77 @@
 package petshop;
 
-public abstract class Pet {
+public class Pet {
+    private final String id;
     private final String name;
-    private final int age;
-    private final double basePrice;
-    private final Breed breed;
-    private Status status;
+    private final Species species;
+    private int age;
+    private double price;
+    private boolean adopted;
 
-    protected Pet(String name, int age, double basePrice, Breed breed) {
-        this.name = name;
+    public Pet(String id, String name, int age, Species species, double price) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Pet id cannot be empty");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Pet name cannot be empty");
+        }
+        if (species == null) {
+            throw new IllegalArgumentException("Pet species cannot be null");
+        }
+        this.id = id.trim();
+        this.name = name.trim();
+        this.species = species;
+        setAge(age);
+        setPrice(price);
+        this.adopted = false;
+    }
+
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public Species getSpecies() { return species; }
+    public int getAge() { return age; }
+    public double getPrice() { return price; }
+    public boolean isAdopted() { return adopted; }
+
+    public void setAge(int age) {
+        if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative");
+        }
         this.age = age;
-        this.basePrice = basePrice;
-        this.breed = breed;
-        this.status = Status.AVAILABLE;
     }
 
-    public String getName() {
-        return name;
+    public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
+        this.price = price;
     }
 
-    public int getAge() {
-        return age;
+    public void markAdopted() {
+        if (adopted) {
+            throw new IllegalStateException(name + " is already adopted");
+        }
+        this.adopted = true;
     }
 
-    public double getBasePrice() {
-        return basePrice;
+    // Two pets are the same pet if they have the same id.
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Pet other = (Pet) o;
+        return id.equals(other.id);
     }
-
-    public Breed getBreed() {
-        return breed;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
-    // Each subclass adds its own fees.
-    public abstract double finalPrice();
 
     @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
+
+    // Text only; the console prints it.
+    @Override
     public String toString() {
-        return getClass().getSimpleName() + " " + name + " (" + breed.getName()
-                + ", " + age + " yrs, " + status.getLabel() + ", " + finalPrice() + ")";
+        return species.getEmoji() + " " + name + " (" + id + "), "
+                + species.getLabel() + ", age " + age + ", price " + price;
     }
 }
