@@ -1,4 +1,3 @@
-```java
 package petshop;
 
 public class Adoption {
@@ -35,4 +34,3 @@ public class Adoption {
              + "==============================";
     }
 }
-```
