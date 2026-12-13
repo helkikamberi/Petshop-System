@@ -14,7 +14,7 @@ You need Java 17 or newer.
 ```
 git clone https://github.com/helkikamberi/Petshop-System.git
 cd Petshop-System
-javac -d out src/petshop/*.java
+javac -encoding UTF-8 -d out src/petshop/*.java
 java -cp out petshop.PetShopConsole
 ```
 
@@ -31,17 +31,44 @@ java -cp out petshop.PetShopConsole
 ## Class diagram
 ```mermaid
 classDiagram
-    class PetShop
-    class Pet
-    class Adopter
-    class Adoption
+    class PetShop {
+        -List~Pet~ pets
+        -List~Adoption~ adoptions
+        -List~Service~ services
+        +findMatches(homeSpace, budget) List~Pet~
+        +adopt(petId, adopter) Adoption
+        +bookService(service)
+    }
+    class Pet {
+        -String id
+        -String name
+        -int age
+        -double price
+        -boolean adopted
+        +markAdopted()
+    }
+    class Adopter {
+        -String name
+        -int homeSpace
+        -double budget
+    }
+    class Adoption {
+        -double price
+        +certificate() String
+    }
     class Service {
         <<abstract>>
         +price() double
         +describe() String
     }
-    class Grooming
-    class VetCheckup
+    class Grooming {
+        -boolean bubbleBath
+        +price() double
+    }
+    class VetCheckup {
+        -boolean vaccination
+        +price() double
+    }
     class Species {
         <<enumeration>>
         DOG
@@ -62,6 +89,5 @@ classDiagram
 
 ## How we used AI tools
 We used Claude to help us understand the sprint requirements, to learn Git
-and VS Code, and to get help with some of our classes. We tested the code
-ourselves and each member can explain all the classes.
-        
+and VS Code, and to help write and test the classes. We read the code, ran
+the program, tested wrong inputs, and each member can explain all the classes.
