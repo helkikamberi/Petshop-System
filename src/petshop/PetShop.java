@@ -106,4 +106,8 @@ public class PetShop {
         }
         return total;
     }
+
+    public double totalIncome() {
+        return adoptionIncome() + serviceIncome();
+    }
 }
