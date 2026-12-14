@@ -55,4 +55,21 @@ public class PetShop {
         matches.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
         return matches;
     }
+
+    public Adoption adopt(String petId, Adopter adopter) {
+        if (adopter == null) {
+            throw new IllegalArgumentException("Adopter cannot be empty.");
+        }
+        Pet pet = findPetById(petId);
+        if (pet.isAdopted()) {
+            throw new IllegalStateException(pet.getName() + " is already adopted.");
+        }
+        if (!adopter.canAfford(firstMonthCost(pet))) {
+            throw new IllegalStateException(adopter.getName() + " cannot afford " + pet.getName());
+        }
+        pet.markAdopted();
+        Adoption adoption = new Adoption(pet, adopter);
+        adoptions.add(adoption);
+        return adoption;
+    }
 }
