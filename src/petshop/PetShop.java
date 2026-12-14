@@ -90,4 +90,20 @@ public class PetShop {
     public List<Service> getServices() {
         return List.copyOf(services);
     }
+
+    public double adoptionIncome() {
+        double total = 0;
+        for (Adoption adoption : adoptions) {
+            total += adoption.getPrice();
+        }
+        return total;
+    }
+
+    public double serviceIncome() {
+        double total = 0;
+        for (Service service : services) {
+            total += service.price();
+        }
+        return total;
+    }
 }
