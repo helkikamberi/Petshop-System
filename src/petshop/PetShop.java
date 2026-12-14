@@ -72,4 +72,14 @@ public class PetShop {
         adoptions.add(adoption);
         return adoption;
     }
+
+    public void bookService(Service service) {
+        if (service == null) {
+            throw new IllegalArgumentException("Service cannot be empty.");
+        }
+        if (!pets.contains(service.getPet())) {
+            throw new IllegalArgumentException(service.getPet().getName() + " is not a pet of this shop.");
+        }
+        services.add(service);
+    }
 }
