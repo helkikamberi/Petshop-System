@@ -1,0 +1,21 @@
+package petshop;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class PetShop {
+
+    private final List<Pet> pets = new ArrayList<>();
+    private final List<Adoption> adoptions = new ArrayList<>();
+    private final List<Service> services = new ArrayList<>();
+
+    public void addPet(Pet pet) {
+        if (pet == null) {
+            throw new IllegalArgumentException("Pet cannot be null");
+        }
+        if (pets.contains(pet)) {
+            throw new IllegalArgumentException("A pet with id " + pet.getId() + " already exists");
+        }
+        pets.add(pet);
+    }
+}
