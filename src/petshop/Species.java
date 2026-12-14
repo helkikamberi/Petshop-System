@@ -1,6 +1,6 @@
 package petshop;
 
-public class species {/**
+/**
  * The kinds of pets the shop sells.
  * Each species carries an emoji, a label, a daily care cost and the
  * space it needs at home.
@@ -48,6 +48,4 @@ public enum Species {
     public String toString() {
         return emoji + " " + label;
     }
-}
-    
 }
