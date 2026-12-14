@@ -37,4 +37,8 @@ public class PetShop {
         }
         return available;
     }
+
+    private double firstMonthCost(Pet pet) {
+        return pet.getPrice() + pet.getSpecies().getMonthlyCareCost();
+    }
 }
