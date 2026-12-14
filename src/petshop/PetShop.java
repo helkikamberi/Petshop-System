@@ -27,4 +27,14 @@ public class PetShop {
         }
         throw new IllegalArgumentException("No pet with id " + id);
     }
+
+    public List<Pet> getAvailablePets() {
+        List<Pet> available = new ArrayList<>();
+        for (Pet pet : pets) {
+            if (!pet.isAdopted()) {
+                available.add(pet);
+            }
+        }
+        return available;
+    }
 }
