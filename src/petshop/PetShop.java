@@ -82,4 +82,12 @@ public class PetShop {
         }
         services.add(service);
     }
+
+    public List<Adoption> getAdoptions() {
+        return List.copyOf(adoptions);
+    }
+
+    public List<Service> getServices() {
+        return List.copyOf(services);
+    }
 }
