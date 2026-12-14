@@ -18,4 +18,13 @@ public class PetShop {
         }
         pets.add(pet);
     }
+
+    public Pet findPetById(String id) {
+        for (Pet pet : pets) {
+            if (pet.getId().equals(id)) {
+                return pet;
+            }
+        }
+        throw new IllegalArgumentException("No pet with id " + id);
+    }
 }
