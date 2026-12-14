@@ -41,4 +41,18 @@ public class PetShop {
     private double firstMonthCost(Pet pet) {
         return pet.getPrice() + pet.getSpecies().getMonthlyCareCost();
     }
+
+    public List<Pet> findMatches(Adopter adopter) {
+        if (adopter == null) {
+            throw new IllegalArgumentException("Adopter cannot be null");
+        }
+        List<Pet> matches = new ArrayList<>();
+        for (Pet pet : getAvailablePets()) {
+            if (adopter.hasSpaceFor(pet.getSpecies()) && adopter.canAfford(firstMonthCost(pet))) {
+                matches.add(pet);
+            }
+        }
+        matches.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+        return matches;
+    }
 }
