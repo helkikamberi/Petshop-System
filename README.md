@@ -109,3 +109,96 @@ classDiagram
         -int age
         -double price
         -boolean adopted
+        +setAge(age)
+        +setPrice(price)
+        +markAdopted()
+        +equals(o) boolean
+        +hashCode() int
+        +toString() String
+    }
+
+    class Adopter {
+        -String name
+        -int homeSpace
+        -double budget
+        +hasSpaceFor(species) boolean
+        +canAfford(amount) boolean
+    }
+
+    class Adoption {
+        -Pet pet
+        -Adopter adopter
+        -double price
+        +certificate() String
+    }
+
+    class Service {
+        <<abstract>>
+        -Pet pet
+        +price() double
+        +describe() String
+    }
+
+    class Grooming {
+        -boolean bubbleBath
+        -boolean nailTrim
+        +price() double
+        +describe() String
+    }
+
+    class VetCheckup {
+        -boolean vaccination
+        +price() double
+        +describe() String
+    }
+
+    class Species {
+        <<enumeration>>
+        DOG
+        CAT
+        RABBIT
+        PARROT
+        -String emoji
+        -String label
+        -double dailyCareCost
+        -int spaceNeeded
+        +getMonthlyCareCost() double
+    }
+
+    class PetShopConsole {
+        -PetShop shop
+        +main(args)
+    }
+
+    PetShop "1" *-- "*" Pet : keeps
+    PetShop "1" *-- "*" Adoption : records
+    PetShop "1" *-- "*" Service : books
+    Adoption "*" --> "1" Pet : of
+    Adoption "*" --> "1" Adopter : by
+    Service "*" --> "1" Pet : for
+    Pet "*" --> "1" Species : is a
+    Adopter ..> Species : checks space for
+    Service <|-- Grooming
+    Service <|-- VetCheckup
+    PetShopConsole ..> PetShop : uses
+```
+
+## Who built what
+
+| Member | Part |
+|--------|------|
+| Ergisa | `Species`, `Adopter`, menu action 1 (meet the pets) |
+| Arlena | `Pet`, `Adoption`, menu action 3 (adopt a pet) |
+| Helki  | `Service`, `Grooming`, `VetCheckup`, menu action 4 (book a service) |
+| Elvi   | `PetShop`, menu actions 2 and 5 (find a match, shop report) |
+
+## How we used AI tools
+
+We used Claude to help us understand the sprint requirements, to learn Git
+and VS Code, and to help write and test the classes. We read the code, ran
+the program, tested wrong inputs, and each member can explain all the classes.
+
+## Sprint 2
+
+Adoptions and bookings get real dates, pets grow older over time, and staff
+use a window instead of the console.
