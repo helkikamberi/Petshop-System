@@ -64,6 +64,9 @@ public class PetShop {
         if (pet.isAdopted()) {
             throw new IllegalStateException(pet.getName() + " is already adopted.");
         }
+        if (!adopter.hasSpaceFor(pet.getSpecies())) {
+            throw new IllegalStateException(adopter.getName() + " does not have enough space for " + pet.getName());
+        }
         if (!adopter.canAfford(firstMonthCost(pet))) {
             throw new IllegalStateException(adopter.getName() + " cannot afford " + pet.getName());
         }
