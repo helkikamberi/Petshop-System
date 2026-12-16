@@ -29,7 +29,7 @@ public class Adoption {
              + "Pet:     " + pet.getSpecies().getEmoji() + " " + pet.getName()
              + " (" + pet.getSpecies().getLabel() + ", age " + pet.getAge() + ")\n"
              + "Adopter: " + adopter.getName() + "\n"
-             + "Price:   " + price + "\n"
+             + "Price: " + String.format("%.2f", price)
              + "Congratulations on your new family member!\n"
              + "==============================";
     }
