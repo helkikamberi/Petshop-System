@@ -72,6 +72,12 @@ sub line {
   return "   $c{cyan}$B$1$R  $2" if /^([0-9])\. (.*)$/;
   return "\n  $c{cyan}$B▸ $1$R\n  $c{grey}" . ("─" x 60) . "$R" if /^--- (.*) ---$/;
   return "\n  $c{cyan}$B▸ $1$R\n  $c{grey}" . ("─" x 60) . "$R" if /^=== (.*) ===$/;
+  return "  $c{gold}$_$R" if /^=+$/;
+  return "  $c{gold}$B  🏅 $1$R" if /^\s*(ADOPTION CERTIFICATE)\s*$/;
+  return "  $c{green}$B$_$R" if /^Congratulations/;
+  return "  $c{red}✖ $_$R" if /^(Could not|Please |That |No |Sorry)/;
+  return "  $c{green}✔ $_$R" if /^Booked:/;
+  return "\n  $c{pink}$B🐾 $_ See you soon!$R\n" if /^Goodbye/;
   return "  $B$1$R" . money($2) if /^(Total income:)(.*)$/;
   s/\(([A-Z]\d+)\)/$c{grey}($1)$R/g;
   s/(price |first month: )(\d+\.\d+)/$1$c{gold}$2$R/g;
