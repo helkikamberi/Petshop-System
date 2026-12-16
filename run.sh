@@ -84,15 +84,28 @@ sub line {
   return "  " . money($_);
 }
 
+sub prompt {
+  my $p = shift;
+  $p =~ s/^\s+//;
+  return "\n  $c{orange}$B› $p$R" if $p =~ /^Choose an option/;
+  return "  $c{orange}› $p$R";
+}
+
 my $sel = IO::Select->new(\*STDIN);
 my $buf = "";
 while (1) {
   my $n = sysread(STDIN, my $chunk, 4096);
   last unless $n;
   $buf .= $chunk;
-  while ($buf =~ s/^(.*?)\n//) { print line($1), "\n"; }
-  # a question without a newline (the program waits for input): show it right away
-  if (length $buf && !$sel->can_read(0.05)) { print "  $buf"; $buf = ""; }
+  while ($buf =~ s/^(.*?)\n//) {
+    my $l = $1;
+    # a prompt that was printed in the same burst as the next line: show it on its own
+    while ($l =~ s/^((?:Choose an option|Your name|Your home space[^:]*|Your budget|Id of the pet[^:]*|Choose a service|[A-Z][^:?]*\? \(y\/n\)): )//) {
+      print prompt($1), "\n";
+    }
+    print line($l), "\n";
+  }
+  if (length $buf && !$sel->can_read(0.05)) { print prompt($buf); $buf = ""; }
 }
-print "  $buf" if length $buf;
+print prompt($buf) if length $buf;
 '
