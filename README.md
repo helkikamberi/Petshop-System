@@ -20,6 +20,9 @@ javac -encoding UTF-8 -d out src/petshop/*.java
 java -cp out petshop.PetShopConsole
 ```
 
+Or, on Mac, Linux or Git Bash on Windows, compile and run with a coloured
+console in one step: `./run.sh`
+
 In Eclipse: import the project, make sure the text file encoding is UTF-8
 (so the emojis show), then run `PetShopConsole` as a Java Application.
 
