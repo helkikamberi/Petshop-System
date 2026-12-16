@@ -133,7 +133,7 @@ public class PetShopConsole {
             }
             System.out.println("--- Pawfect matches for " + adopter.getName() + " (cheapest first) ---");
             for (Pet pet : matches) {
-                double firstMonth = shop.firstMonthCost(pet);
+                double firstMonth = pet.getPrice() + pet.getSpecies().getMonthlyCareCost();
                 System.out.println(pet + "  | first month: " + money(firstMonth));
             }
         } catch (IllegalArgumentException e) {
