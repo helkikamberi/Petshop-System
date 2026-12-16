@@ -57,6 +57,8 @@ my %c = (pink=>"\e[38;5;211m", orange=>"\e[38;5;215m", green=>"\e[38;5;114m",
 my %icon = (1=>"🐾", 2=>"💘", 3=>"🏡", 4=>"✨", 5=>"📊", 0=>"👋");
 my $first_menu = 1;
 
+sub money { my $s = shift; $s =~ s/(\d+\.\d{1,2})\b/$c{gold}$1$R/g; $s }
+
 sub line {
   local $_ = shift;
   if (/^=== Pawfect Match ===$/) {
@@ -68,7 +70,12 @@ sub line {
   }
   return "   $c{pink}$B$1$R  $icon{$1}  $2" if /^([0-9])\. (Meet the pets|Find my pawfect match|Adopt a pet|Book a service|Shop report|Quit)$/;
   return "   $c{cyan}$B$1$R  $2" if /^([0-9])\. (.*)$/;
-  return "  $_";
+  return "\n  $c{cyan}$B▸ $1$R\n  $c{grey}" . ("─" x 60) . "$R" if /^--- (.*) ---$/;
+  return "\n  $c{cyan}$B▸ $1$R\n  $c{grey}" . ("─" x 60) . "$R" if /^=== (.*) ===$/;
+  return "  $B$1$R" . money($2) if /^(Total income:)(.*)$/;
+  s/\(([A-Z]\d+)\)/$c{grey}($1)$R/g;
+  s/(price |first month: )(\d+\.\d+)/$1$c{gold}$2$R/g;
+  return "  " . money($_);
 }
 
 my $sel = IO::Select->new(\*STDIN);
