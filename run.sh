@@ -46,4 +46,40 @@ sleep 0.4; ok
 sleep 0.8
 
 splash
-java -cp out petshop.PetShopConsole
+
+# ---------- run the program and colour its output ----------
+java -cp out petshop.PetShopConsole | perl -e '
+use IO::Select;
+$| = 1;
+my ($R,$B,$D) = ("\e[0m","\e[1m","\e[2m");
+my %c = (pink=>"\e[38;5;211m", orange=>"\e[38;5;215m", green=>"\e[38;5;114m",
+         red=>"\e[38;5;203m", cyan=>"\e[38;5;117m", gold=>"\e[38;5;221m", grey=>"\e[38;5;245m");
+my %icon = (1=>"🐾", 2=>"💘", 3=>"🏡", 4=>"✨", 5=>"📊", 0=>"👋");
+my $first_menu = 1;
+
+sub line {
+  local $_ = shift;
+  if (/^=== Pawfect Match ===$/) {
+    my $top = $first_menu ? "" : "\n";
+    $first_menu = 0;
+    return "$top  $c{pink}╭──────────────────────────────────╮$R\n"
+         . "  $c{pink}│$R  🐾  $B$c{pink}P A W F E C T   M A T C H$R   $c{pink}│$R\n"
+         . "  $c{pink}╰──────────────────────────────────╯$R";
+  }
+  return "   $c{pink}$B$1$R  $icon{$1}  $2" if /^([0-9])\. (Meet the pets|Find my pawfect match|Adopt a pet|Book a service|Shop report|Quit)$/;
+  return "   $c{cyan}$B$1$R  $2" if /^([0-9])\. (.*)$/;
+  return "  $_";
+}
+
+my $sel = IO::Select->new(\*STDIN);
+my $buf = "";
+while (1) {
+  my $n = sysread(STDIN, my $chunk, 4096);
+  last unless $n;
+  $buf .= $chunk;
+  while ($buf =~ s/^(.*?)\n//) { print line($1), "\n"; }
+  # a question without a newline (the program waits for input): show it right away
+  if (length $buf && !$sel->can_read(0.05)) { print "  $buf"; $buf = ""; }
+}
+print "  $buf" if length $buf;
+'
